@@ -11,5 +11,5 @@ window.CIUDAD_CONFIG = {
   appId: "1:321490825100:web:bf6387b8470bcc86d230a9",
   measurementId: "G-DR24K02G27"
   },
-  apiBaseUrl: "https://TU-PROYECTO.vercel.app"
+  apiBaseUrl: "https://ciudad-oculta.vercel.app/"
 };
