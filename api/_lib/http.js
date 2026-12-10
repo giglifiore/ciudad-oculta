@@ -19,6 +19,13 @@ export async function requireUser(req,res){
     const admin=getAdmin();
     const decoded=await admin.auth().verifyIdToken(header.slice(7));
     return {admin,uid:decoded.uid,db:admin.firestore()};
-  } catch(e) { send(res,401,{error:"Sesión inválida o vencida."}); return null; }
+  } catch(e) {
+  console.error("ERROR FIREBASE ADMIN:", e.code, e.message);
+  send(res, 401, {
+    error: "Sesión inválida o vencida.",
+    diagnostic: e.code || "UNKNOWN"
+  });
+  return null;
+}
 }
 export function cleanString(v,max=40){return typeof v==="string"?v.trim().slice(0,max):"";}
