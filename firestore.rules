@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Todas las escrituras del juego pasan por la API de Vercel con Firebase Admin.
+    // El cliente no puede leer ni modificar directamente datos económicos o internos.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

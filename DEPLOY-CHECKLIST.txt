@@ -1,0 +1,12 @@
+CIUDAD OCULTA — LISTA RÁPIDA
+[ ] Crear Firebase project
+[ ] Activar Authentication / Email-Password
+[ ] Crear Firestore
+[ ] Publicar firestore.rules
+[ ] Crear public/firebase-config.js desde el ejemplo
+[ ] Crear clave de cuenta de servicio
+[ ] Guardar FIREBASE_SERVICE_ACCOUNT_JSON en Vercel
+[ ] Subir proyecto a GitHub
+[ ] Importar repositorio en Vercel
+[ ] Configurar Output Directory = public
+[ ] Desplegar y probar registro/personaje/trabajo/pago
