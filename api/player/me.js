@@ -10,5 +10,13 @@ export default async function handler(req,res){
   if(!charSnap.exists) return send(res,200,{character:null,wallet:{balance:0}});
   const walletSnap=await db.collection("wallets").doc(uid).get();
   const c=charSnap.data();
-  return send(res,200,{character:{...c,activeSession:!!c.activeSession},wallet:walletSnap.exists?walletSnap.data():{balance:0}});
+  return send(res, 200, {
+  character: {
+    ...c,
+    activeSession: c.activeSession || null
+  },
+  wallet: walletSnap.exists
+    ? walletSnap.data()
+    : { balance: 0 }
+});
 }
